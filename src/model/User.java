@@ -15,6 +15,10 @@ public class User {
         return username;
     }
 
+    public boolean checkPassword(String password) {
+        return this.password.equals(password);
+    }
+
     public String getRole() {
         return "User";
     }

@@ -23,7 +23,6 @@ public class Student extends User {
 
     @Override
     public void openDashboard() {
-        StudentDashboard dashboard = new StudentDashboard();
-        dashboard.setVisible(true);
+        StudentDashboard dashboard = new StudentDashboard(this);
     }
 }
