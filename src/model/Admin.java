@@ -1,5 +1,6 @@
-
 package model;
+
+import gui.ManageItemsFrame;
 
 public class Admin extends User {
 
@@ -14,6 +15,6 @@ public class Admin extends User {
 
     @Override
     public void openDashboard() {
-        // Admin dashboard will be connected later
+        new ManageItemsFrame();
     }
 }

@@ -1,96 +1,68 @@
-
 package gui;
-
+ 
 import javax.swing.*;
 import java.awt.*;
-
-import manager.UserManager;
 import model.User;
-
-public class LoginFrame extends JFrame {
-
+import manager.UserManager;
+ 
+public class LoginFrame {
+    private JFrame frame;
     private JTextField txtUsername;
     private JPasswordField txtPassword;
-    private JButton btnLogin;
-
+ 
     public LoginFrame() {
-
-        setTitle("Campus Lost & Found - Login");
-        setSize(420, 350);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-        JPanel mainPanel = new JPanel();
-        mainPanel.setLayout(new GridLayout(5, 1, 10, 10));
-        mainPanel.setBorder(
-            BorderFactory.createEmptyBorder(30, 40, 30, 40)
-        );
-
-        JLabel lblTitle = new JLabel(
-            "Campus Lost & Found",
-            SwingConstants.CENTER
-        );
-        lblTitle.setFont(new Font("SansSerif", Font.BOLD, 22));
-
-        JLabel lblUsername = new JLabel("Username:");
-        txtUsername = new JTextField();
-
-        JLabel lblPassword = new JLabel("Password:");
-        txtPassword = new JPasswordField();
-
-        btnLogin = new JButton("Login");
-
-        mainPanel.add(lblTitle);
-        mainPanel.add(lblUsername);
-        mainPanel.add(txtUsername);
-        mainPanel.add(lblPassword);
-        mainPanel.add(txtPassword);
-
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(btnLogin);
-
-        add(mainPanel, BorderLayout.CENTER);
-        add(buttonPanel, BorderLayout.SOUTH);
-
-        btnLogin.addActionListener(e -> login());
-        txtPassword.addActionListener(e -> login());
+        frame = UIStyle.createFrame("Login", 420, 560);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ 
+        JPanel top = new JPanel();
+        top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
+        top.setBackground(UIStyle.BACKGROUND);
+        top.setBorder(BorderFactory.createEmptyBorder(60, 0, 28, 0));
+        JLabel lblLogo = UIStyle.createLogo(UIStyle.PRIMARY);
+        lblLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel lblTagline = UIStyle.createMutedLabel("Campus Lost & Found System  ");
+        lblTagline.setAlignmentX(Component.CENTER_ALIGNMENT);
+        top.add(lblLogo);
+        top.add(Box.createVerticalStrut(6));
+        top.add(lblTagline);
+        frame.add(top, BorderLayout.NORTH);
+ 
+        RoundedPanel card = UIStyle.createCard(new GridLayout(4, 1, 0, 6));
+        txtUsername = UIStyle.createTextField();
+        txtPassword = UIStyle.createPasswordField();
+        card.add(UIStyle.createLabel("Username:"));
+        card.add(txtUsername);
+        card.add(UIStyle.createLabel("Password:"));
+        card.add(txtPassword);
+ 
+        JButton btnLogin = UIStyle.createButton("Login", UIStyle.PRIMARY);
+        JPanel content = UIStyle.createContentPanel(new BorderLayout(0, 18));
+        content.setBorder(BorderFactory.createEmptyBorder(0, 32, 40, 32));
+        content.add(card, BorderLayout.NORTH);
+        content.add(btnLogin, BorderLayout.CENTER);
+        JPanel center = new JPanel(new BorderLayout());
+        center.setBackground(UIStyle.BACKGROUND);
+        center.add(content, BorderLayout.NORTH);
+        frame.add(center, BorderLayout.CENTER);
+ 
+        btnLogin.addActionListener(e -> doLogin());
+        frame.getRootPane().setDefaultButton(btnLogin);
+        frame.setVisible(true);
     }
-
-    private void login() {
-
+ 
+    private void doLogin() {
         String username = txtUsername.getText().trim();
         String password = new String(txtPassword.getPassword());
-
-        if (username.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Please enter your username and password.",
-                "Login Error",
-                JOptionPane.ERROR_MESSAGE
-            );
+        User user = UserManager.login(username, password);
+ 
+        if (user == null) {
+            JOptionPane.showMessageDialog(frame, "Invalid username or password.",
+                    "Login Failed", JOptionPane.ERROR_MESSAGE);
+            txtPassword.setText("");
             return;
         }
-
-        User user = UserManager.login(username, password);
-
-        if (user != null) {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Login successful! Welcome " + user.getUsername()
-            );
-
-            user.openDashboard();
-            dispose();
-
-        } else {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Invalid username or password.",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE
-            );
-        }
+ 
+        frame.dispose();
+        user.openDashboard();
     }
 }
