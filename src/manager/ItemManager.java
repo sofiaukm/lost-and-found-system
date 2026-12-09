@@ -2,7 +2,9 @@ package manager;
 
 import java.util.ArrayList;
 import model.Claim;
+import model.FoundItem;
 import model.Item;
+import model.LostItem;
 
 public class ItemManager {
     private static ArrayList<Item> items = new ArrayList<>();
@@ -54,5 +56,16 @@ public class ItemManager {
 
     public static void removeClaim(Claim claim) {
         claims.remove(claim);
+    }
+
+    public static void loadSampleData() {
+        addItem(new LostItem("Black Wallet", "Others", "Cafeteria KIY", "20/11/2026",
+                "Black leather wallet with student card", "ali"));
+        addItem(new FoundItem("Blue Umbrella", "Others", "FTSM Lobby", "22/11/2026",
+                "Foldable blue umbrella", "mira", "FTSM Office"));
+        addItem(new FoundItem("Earbuds", "Electronics", "Library Level 2", "24/11/2026",
+                "White earbuds in a round case", "mira", "Library Counter"));
+        addItem(new LostItem("Backpack", "Bags", "Bus Stop KIY", "25/11/2026",
+                "Grey backpack with laptop inside", "ali"));
     }
 }
