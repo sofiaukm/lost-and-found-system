@@ -37,7 +37,7 @@ public class StudentDashboard {
         searchBar.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-               
+                //viewsearchframe
             }
         });
         header.add(titleRow, BorderLayout.NORTH);
