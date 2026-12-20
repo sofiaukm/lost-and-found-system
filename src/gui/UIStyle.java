@@ -37,6 +37,9 @@ public class UIStyle {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout());
         frame.getContentPane().setBackground(BACKGROUND);
+        if (width <= 420) {
+            frame.setResizable(false);
+        }
         return frame;
     }
 
